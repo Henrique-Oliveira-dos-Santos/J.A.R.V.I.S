@@ -8,7 +8,7 @@ APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 FREELLMAPI_DIR="${FREELLMAPI_DIR:-$HOME/freellmapi}"
 LOG_DIR="$FREELLMAPI_DIR"
 LOG_FILE="$LOG_DIR/saida.log"
-STATE_DIR="${XDG_RUNTIME_DIR:-$TMPDIR}"
+STATE_DIR="${XDG_RUNTIME_DIR:-${TMPDIR:-$HOME/.cache}}"
 PID_FILE="$STATE_DIR/jarvis-freellmapi.pid"
 
 # Cores somente quando a saída é um terminal.
