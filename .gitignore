@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+.envrc
+.npmrc
 config/providers.json
 *.pem
 *.key
@@ -9,14 +11,22 @@ config/providers.json
 *.pfx
 *.keystore
 *.jks
+*.token
+*.secret
 secrets/
 credentials/
 
 # WhatsApp authentication/session material
 /auth/
-**/auth/
+/**/auth/
 *.session
 *.creds.json
+
+# Cookies and browser credentials
+cookies.txt
+cookies*.txt
+*.cookies
+*.cookie
 
 # Personal data, local memory, databases, logs and downloaded media
 /data/
@@ -29,10 +39,15 @@ credentials/
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
 *.sqlite
 *.sqlite3
+*.sqlite-journal
+*.dump
 *.log
 *.zip
+*.bak
+*.backup
 
 # Dependencies and generated files
 node_modules/
