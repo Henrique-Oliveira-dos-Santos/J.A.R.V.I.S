@@ -1,11 +1,17 @@
 # Segurança do J.A.R.V.I.S.
 
 ## Nunca publique
-- `.env`, tokens, chaves de API ou cookies;
+- `.env`, tokens, chaves de API, cookies ou arquivos de credenciais;
 - `auth/` e qualquer arquivo de sessão/pareamento do WhatsApp;
-- `data/`, bancos SQLite, `memory/`, logs e backups;
+- `data/`, bancos SQLite, dumps, `memory/`, logs e backups;
 - `config/providers.json` (use `config/providers.example.json`);
-- certificados, chaves privadas, arquivos `.pem`, `.key`, `.p12`, `.pfx`, `.keystore` ou `.jks`.
+- certificados e chaves privadas, como `.pem`, `.key`, `.p12`, `.pfx`, `.keystore` ou `.jks`;
+- arquivos locais de autenticação de ferramentas, como `.npmrc` com tokens.
+
+O arquivo `.gitignore` cobre os principais formatos locais, mas não substitui uma revisão antes de cada publicação.
+
+## Privacidade do histórico Git
+Commits podem expor o e-mail configurado no Git, mesmo quando nenhum arquivo contém esse endereço. Para novos commits, considere usar o endereço privado `noreply` fornecido em GitHub > Settings > Emails. Alterar a configuração não remove e-mails já registrados em commits antigos; reescrever o histórico exige cuidado e pode afetar clones existentes.
 
 ## Relatar vulnerabilidades
 Não publique credenciais ou detalhes exploráveis em issues públicas. Entre em contato privadamente com o mantenedor pelo canal indicado no perfil oficial do projeto.
