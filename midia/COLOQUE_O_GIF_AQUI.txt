@@ -1,0 +1,14 @@
+GIF DA SAUDACAO DO JARVIS
+
+Coloque nesta pasta um GIF animado com o nome:
+
+  jarvis.gif
+
+Caminho final: midia/jarvis.gif
+
+Quando alguém enviar apenas "Jarvis", o JARVIS converte este GIF para MP4
+compatível com o WhatsApp e envia a animação e a mensagem de saudação juntas,
+na mesma mensagem. Se o arquivo não existir ou não puder ser convertido, a
+saudação normal será enviada sem GIF.
+
+Requer ffmpeg instalado no Termux: pkg install ffmpeg

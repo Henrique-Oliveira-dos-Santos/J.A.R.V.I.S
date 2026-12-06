@@ -1,0 +1,7 @@
+{
+  "_comentario": "Copie para config/providers.json para adicionar provedores. Cada um DEVE ter \"free\": true (o Jarvis recusa provedores não marcados como gratuitos). Ordem = prioridade de fallback.",
+  "providers": [
+    { "name": "freellmapi", "baseUrl": "http://127.0.0.1:3001/v1", "apiKeyEnv": "FREELLM_API_KEY", "model": "auto", "free": true },
+    { "name": "outro-gratuito-openai-compativel", "baseUrl": "https://exemplo.invalid/v1", "apiKeyEnv": "OUTRO_API_KEY", "model": "nome-do-modelo", "free": true, "enabled": false }
+  ]
+}

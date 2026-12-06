@@ -1,0 +1,58 @@
+ATUALIZACAO DO J.A.R.V.I.S. — MENUS INTERATIVOS E CANAL OFICIAL
+
+O QUE FOI ENTREGUE
+- Menu de qualidade Native Flow com o botão "📋 Ver lista" e ação "Cancelar seleção".
+- Lista construída somente com opções reais retornadas pelos provedores; mostra formato, resolução e tamanho quando informados.
+- Seleção por toque encaminhada à sessão existente do DownloadManager; também mantém compatibilidade com entrada textual antiga.
+- A seleção e o cancelamento não cobram pontos extras. Cliques repetidos durante o download/envio são ignorados.
+- CTA "📢 Acessar canal oficial" com destino vindo exclusivamente de CHANNEL_URL no .env.
+- Fallback textual em incompatibilidade de Native Flow. Falha de rede ambígua não dispara reenvio automático, para evitar mensagens duplicadas.
+- Envio existente de imagem, vídeo, áudio, documento e figurinha preservado.
+
+TESTES
+A suíte completa npm test passou: 118 testes, 0 falhas. Os testes de conexão usam um socket/Baileys simulado; eles validam payloads, respostas, fallback e lógica do projeto, mas NÃO comprovam que o WhatsApp real exibirá os botões. O teste final deve ser feito com o seu aparelho e conta vinculada.
+
+PRESERVAÇÃO
+O ZIP entregue contém uma cópia dos dados que estavam no backup enviado. Durante a implementação, data/, memory/, logs/, midia/ e temp/ foram comparados com o original e permaneceram idênticos. O ZIP original não continha auth/ nem .env; não criei esses itens. No seu Termux, mantenha a sua pasta auth/, banco de dados e .env locais.
+
+APLICAR NO TERMUX — SEM SUBSTITUIR DADOS LOCAIS
+1. Pare o bot com Ctrl+C.
+2. Entre na pasta do projeto e faça uma cópia completa:
+   cd ~/jarvis
+   cp -a ~/jarvis ~/jarvis-backup-$(date +%Y%m%d-%H%M%S)
+3. Extraia o ZIP para uma pasta temporária (ajuste o caminho do Download se necessário):
+   mkdir -p ~/jarvis-update
+   unzip -o /sdcard/Download/jarvis-atualizado.zip -d ~/jarvis-update
+4. Copie APENAS código, testes e documentação. Não copie data/, auth/, memory/, logs/, temp/ ou .env.example por cima do .env:
+   cp -a ~/jarvis-update/jarvis/src/. ~/jarvis/src/
+   cp -a ~/jarvis-update/jarvis/tests/. ~/jarvis/tests/
+   cp -f ~/jarvis-update/jarvis/README.md ~/jarvis/
+   cp -f ~/jarvis-update/jarvis/ATUALIZACAO-MENUS-INTERATIVOS.md ~/jarvis/
+   cp -f ~/jarvis-update/jarvis/ATUALIZACAO_JARVIS.md ~/jarvis/
+   cp -f ~/jarvis-update/jarvis/LEIA-ME-ATUALIZACAO.txt ~/jarvis/
+   cp -f ~/jarvis-update/jarvis/.env.example ~/jarvis/
+5. No .env EXISTENTE, acrescente o link real do seu canal:
+   CHANNEL_URL=https://whatsapp.com/channel/SEU_ID_REAL
+   Troque SEU_ID_REAL pelo link verdadeiro. O valor precisa ser HTTPS. Se deixar vazio, o botão não aparece.
+6. Confira a versão do Node (o package.json exige Node >=22.13):
+   node -v
+7. Se as dependências já estiverem instaladas, não precisa reinstalar. Se faltarem, execute npm install.
+8. Valide e inicie:
+   npm test
+   npm start
+
+TESTE REAL RECOMENDADO
+- Em uma conversa privada, envie um link público de vídeo que você tenha direito de baixar.
+- Confira a ficha e toque em "📋 Ver lista".
+- Escolha uma qualidade e confirme o envio do arquivo.
+- Repita com áudio, teste "Cancelar seleção" e confira que a escolha não reduz pontos adicionais.
+- Confira o botão "📢 Acessar canal oficial" e se ele abre o canal configurado.
+- Faça um teste de resposta com GIF e envie uma imagem/vídeo/documento para verificar os anexos.
+
+OBSERVAÇÕES
+- O projeto usa Baileys 7.0.0-rc14. Native Flow é implementado no payload do projeto, mas a renderização real depende do cliente/servidor do WhatsApp.
+- O fallback por texto só é acionado quando o erro indica incompatibilidade. Em timeout/erro de rede, o bot não reenvia automaticamente porque o servidor pode já ter recebido a primeira mensagem.
+- Se o botão não aparecer no WhatsApp, guarde a mensagem de erro do terminal (sem compartilhar .env, auth/, QR, tokens ou dados pessoais).
+
+ROLLBACK
+Pare o bot e restaure a cópia completa criada no passo 2. Não misture bancos antigos e novos sem manter primeiro uma cópia separada.

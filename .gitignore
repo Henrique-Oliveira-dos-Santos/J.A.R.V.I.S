@@ -1,0 +1,47 @@
+# Secrets and personal configuration
+.env
+.env.*
+!.env.example
+config/providers.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+secrets/
+credentials/
+
+# WhatsApp authentication/session material
+/auth/
+**/auth/
+*.session
+*.creds.json
+
+# Personal data, local memory, databases, logs and downloaded media
+/data/
+/memory/
+/logs/*
+!/logs/.gitkeep
+/temp/*
+!/temp/.gitkeep
+/backups/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+*.zip
+
+# Dependencies and generated files
+node_modules/
+coverage/
+.nyc_output/
+.DS_Store
+Thumbs.db
+
+# Local editor/OS files
+.vscode/
+.idea/
+RELATORIO-*.md

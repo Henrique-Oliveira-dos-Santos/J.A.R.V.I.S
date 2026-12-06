@@ -1,0 +1,30 @@
+{
+  "name": "jarvis-assistente",
+  "version": "1.0.0",
+  "description": "J.A.R.V.I.S. - assistente pessoal com IA para WhatsApp",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "setup": "node scripts/setup.js",
+    "check": "node scripts/check-deps.js",
+    "audit": "node scripts/audit-cli.js",
+    "test": "node --no-warnings --test tests/*.test.mjs",
+    "sim": "node scripts/sim.js",
+    "probe": "node scripts/probe-providers.js",
+    "pair": "node scripts/pair.js",
+    "update": "node scripts/update.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "baileys": "7.0.0-rc14",
+    "pino": "^9.5.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
