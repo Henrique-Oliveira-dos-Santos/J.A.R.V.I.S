@@ -13,7 +13,8 @@
     "sim": "node scripts/sim.js",
     "probe": "node scripts/probe-providers.js",
     "pair": "node scripts/pair.js",
-    "update": "node scripts/update.js"
+    "update": "node scripts/update.js",
+    "quickstart:termux": "bash scripts/iniciar-rapido-termux.sh"
   },
   "engines": {
     "node": ">=22.13"
