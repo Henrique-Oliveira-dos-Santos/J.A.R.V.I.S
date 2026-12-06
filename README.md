@@ -48,8 +48,10 @@ cd J.A.R.V.I.S
 bash scripts/install-termux.sh
 npm run setup
 npm run check
-npm start
+npm run quickstart:termux
 ```
+
+O comando `npm run quickstart:termux` inicia o FreeLLMAPI instalado separadamente em `~/freellmapi`, aguarda 8 segundos e então inicia o J.A.R.V.I.S. O log do serviço fica em `~/freellmapi/saida.log`. Se o FreeLLMAPI estiver em outro local, defina `FREELLMAPI_DIR` antes de executar o comando.
 
 ### Linux
 
@@ -113,7 +115,7 @@ Dados privados e gerados durante a execução ficam em diretórios locais ignora
 
 | Comando | Finalidade |
 |---|---|
-| `npm start` | Inicia o assistente |
+| `npm start` | Inicia somente o assistente |\n| `npm run quickstart:termux` | Inicia FreeLLMAPI e J.A.R.V.I.S. no Termux |
 | `npm run setup` | Configuração inicial |
 | `npm run check` | Verifica dependências |
 | `npm test` | Executa os testes automatizados |
