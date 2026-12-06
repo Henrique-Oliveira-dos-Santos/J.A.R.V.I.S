@@ -12,8 +12,10 @@ cd J.A.R.V.I.S
 bash scripts/install-termux.sh
 npm run setup
 npm run check
-npm start
+npm run quickstart:termux
 ```
+
+O inicializador rápido (`scripts/iniciar-rapido-termux.sh`) ativa o wake-lock, inicia o FreeLLMAPI em `~/freellmapi`, aguarda 8 segundos e então inicia o J.A.R.V.I.S. a partir da pasta clonada. O log do FreeLLMAPI é salvo em `~/freellmapi/saida.log`. Para usar outra pasta, execute `FREELLMAPI_DIR=/caminho/da/freellmapi npm run quickstart:termux`. O FreeLLMAPI precisa estar instalado separadamente; nenhum arquivo dele é incluído neste repositório.
 
 ## Linux
 
